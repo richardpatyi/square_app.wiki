@@ -112,10 +112,6 @@ if __name__ == "__main__":
 
 ## Tesztelés
 
-# Kód
-
-#  Tesztelés – `test_square.py`
-
 Az alábbi `unittest` modul alapú kódrészlet egység- és integrációs teszteket tartalmaz a `square.py` alkalmazáshoz.
 
 ---
@@ -187,7 +183,7 @@ python -m unittest discover -s tests
 * Kezdeti érték: `8.12/10`, végső érték: `10.00/10`
 
 ---
-## Git és GitHub
+## Verziókövetés (Git és GitHub)
 * GitHub repository -> https://github.com/richardpatyi/square_app.git
 
 **Git bash műveletek:**
