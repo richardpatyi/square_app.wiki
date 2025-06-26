@@ -51,7 +51,7 @@ square_app/
 
 ---
 
-# 📦 `square.py`
+# `square.py`
 
 ```python
 """A simple Flask app to square a number."""
@@ -59,15 +59,15 @@ square_app/
 from flask import Flask, request, render_template_string
 import os
 
-# 🔧 Flask alkalmazás példányosítása (Singleton)
+#  Flask alkalmazás példányosítása (Singleton)
 app = Flask(__name__)
 
-# 🧮 Függvény: szám négyzetre emelése
+#  Függvény: szám négyzetre emelése
 def square_number(number: float) -> float:
     """Returns the square of the given number."""
     return number ** 2
 
-# 🖼️ HTML sablon beágyazva a Python fájlba (Facade minta)
+#  HTML sablon beágyazva a Python fájlba (Facade minta)
 HTML_TEMPLATE = """
 <form method="POST">
   Number: <input name="number" type="number" step="any">
@@ -78,7 +78,7 @@ HTML_TEMPLATE = """
 {% endif %}
 """
 
-# 🌐 Flask útvonal: /
+#  Flask útvonal: /
 @app.route("/", methods=["GET", "POST"])
 def index():
     """Handles form input and displays the squared result."""
@@ -91,7 +91,7 @@ def index():
             result = "Invalid input!"
     return render_template_string(HTML_TEMPLATE, result=result)
 
-# 🚀 Alkalmazás indítása (Cloud Run-hoz optimalizálva)
+#  Alkalmazás indítása (Cloud Run-hoz optimalizálva)
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))  # Cloud Run uses PORT=8080
     app.run(debug=True, host="0.0.0.0", port=port)
@@ -114,19 +114,19 @@ if __name__ == "__main__":
 
 # Kód
 
-# ✅ Tesztelés – `test_square.py`
+#  Tesztelés – `test_square.py`
 
 Az alábbi `unittest` modul alapú kódrészlet egység- és integrációs teszteket tartalmaz a `square.py` alkalmazáshoz.
 
 ---
 
-## 📦 `tests/test_square.py`
+##  `tests/test_square.py`
 
 ```python
 import unittest
 from square import app, square_number
 
-# 🔢 Unit tesztek: square_number függvény
+#  Unit tesztek: square_number függvény
 class TestSquareFunction(unittest.TestCase):
     def test_positive_number(self):
         self.assertEqual(square_number(5), 25)
@@ -140,7 +140,7 @@ class TestSquareFunction(unittest.TestCase):
     def test_float(self):
         self.assertAlmostEqual(square_number(2.5), 6.25)
 
-# 🌐 Webapp tesztek: Flask route-ok
+#  Webapp tesztek: Flask route-ok
 class TestFlaskApp(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
@@ -159,7 +159,7 @@ class TestFlaskApp(unittest.TestCase):
         response = self.client.post("/", data={"number": "abc"})
         self.assertIn(b"Invalid input", response.data)
 
-# ▶️ Teszt futtatása
+#  Teszt futtatása
 if __name__ == "__main__":
     unittest.main()
 ```
